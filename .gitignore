@@ -1,0 +1,8 @@
+# Question bank, exhibit images and course lesson text are NOT published (third-party material).
+data/
+assets/images/
+notes-data/lessons.js
+# Local tooling
+.DS_Store
+__pycache__/
+*.pyc
