@@ -72,7 +72,8 @@
     ['stats', '#/stats', 'chart', 'Progress and statistics'],
   ];
   const LITE_OK = ['notes', 'concepts'];
-  const NAV_LITE = [NAV[1], NAV[2]];
+  /* Lite copy keeps the full sidebar; practice pages show a notice instead of questions. */
+  const NAV_LITE = NAV;
   function buildSidebar() {
     const nav = CCNA.$('.nav'); nav.innerHTML = '';
     (CCNA.lite ? NAV_LITE : NAV).forEach((n) => {
