@@ -1,83 +1,74 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="cream">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0c10">
-  <title>CCNA Study Desk · 3D</title>
-  <meta name="description" content="Interactive CCNA 200-301 preparation: one question at a time with instructor explanations, diagrams, practice and mock exams.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c8cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M16 16l9-5M16 16v10M16 16L7 11' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E">
-  <!-- Fonts are optional: without internet the app falls back to system fonts. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/themes.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/animations.css">
-  <link rel="stylesheet" href="assets/css/notes.css">
-  <script>try{var t=JSON.parse(localStorage.getItem('ccna-prep.progress.v1')||'{}');t=t.settings&&t.settings.theme;document.documentElement.setAttribute('data-theme',t||'dark');}catch(e){}</script>
+  <meta name="theme-color" content="#fbf5e6">
+  <title>CCNA Classroom · Interactive Study Site</title>
+  <meta name="description" content="A beginner-first, fully offline CCNA 200-301 textbook with animated network diagrams, a Cisco CLI simulator, subnetting tools, labs, flashcards and mock exams.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='.55' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23ff5fa2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ccircle cx='9' cy='10' r='2.6' fill='white'/%3E%3Ccircle cx='23' cy='10' r='2.6' fill='white'/%3E%3Ccircle cx='16' cy='23' r='2.6' fill='white'/%3E%3Cpath d='M9 10L23 10M9 10l7 13M23 10l-7 13' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+  <script>try{var s=JSON.parse(localStorage.getItem('z2h.v1')||'{}');document.documentElement.setAttribute('data-theme',(s.settings&&s.settings.themeV===2&&s.settings.theme)||'cream');}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/anim.css">
+  <link rel="stylesheet" href="assets/css/cli.css">
 </head>
 <body>
-  <div class="bg-layer" aria-hidden="true">
-    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-    <canvas id="net3d"></canvas>
-    <div class="floor"><div class="floor-grid"></div></div>
-  </div>
-  <div class="spotlight" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><canvas id="stars"></canvas></div>
 
-  <div class="app">
-    <aside class="sidebar" aria-label="Main navigation">
-      <div class="brand">
-        <div class="brand-cube" aria-hidden="true">
-          <div class="bc"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        </div>
-        <div>CCNA Study Desk<small>200-301 · 3D edition</small></div>
-      </div>
-      <nav class="nav"></nav>
-      <div class="sidebar-foot" id="foot"></div>
+  <div class="app" id="app">
+    <aside class="side" id="side" aria-label="Main navigation">
+      <a class="brand" href="#/"><span class="logo" id="logo"></span><span><b>CCNA</b> Classroom<small>200-301 interactive classroom</small></span></a>
+      <nav class="nav" id="nav"></nav>
+      <div class="side-foot"><div class="mini-note">Everything runs offline in your browser. Progress is saved on this device.</div></div>
     </aside>
+    <div class="scrim" id="scrim"></div>
+
     <div class="main">
-      <header class="topbar">
-        <button class="icon-btn menu-btn" type="button" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-        <div class="tb-progress">
-          <span class="tb-label" id="overall-label"></span>
-          <div class="bar" id="overall" role="presentation"><span style="width:0"></span></div>
-        </div>
-        <div class="tb-topic" id="tb-topic"></div>
-        <div class="tb-right">
-          <div class="seg" id="mode-seg" role="group" aria-label="Study mode">
-            <button type="button" data-m="learn" aria-pressed="true">Learning</button>
-            <button type="button" data-m="practice" aria-pressed="false">Practice</button>
-            <button type="button" data-m="revision" aria-pressed="false">Revision</button>
-            <button type="button" data-m="mock" aria-pressed="false">Mock exam</button>
-          </div>
-          <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch theme"></button>
-        </div>
+      <header class="top">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu"></button>
+        <button class="search-btn" id="search-btn"><span class="si" id="search-ico"></span><span class="st">Search lessons, commands, terms</span><kbd>Ctrl K</kbd></button>
+        <div class="top-spacer"></div>
+        <div class="goal" id="goal" title="Today's learning goal"></div>
+        <div class="streak" id="streak" title="Daily streak"></div>
+        <button class="icon-btn" id="theme-btn" aria-label="Switch theme"></button>
       </header>
-      <main id="view" class="view" tabindex="-1"></main>
+      <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
     </div>
   </div>
-  <!-- Data comes from the original project through the data/ link. Explanation batches load on demand. -->
-  <script src="data/topics.js"></script>
-  <script src="data/questions.js"></script>
-  <!-- Application -->
+
+  <div class="palette" id="palette" hidden>
+    <div class="pal-box" role="dialog" aria-label="Search">
+      <div class="pal-in"><span id="pal-ico"></span><input id="pal-input" placeholder="Search lessons, CLI commands, glossary terms..." autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+      <div class="pal-list" id="pal-list"></div>
+    </div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- content (separate from the app code) -->
+  <script src="content/curriculum.js"></script>
+  <script src="content/blueprint.js"></script>
+  <script src="content/lessons-00-osi.js"></script>
+  <script src="content/lessons-a-fundamentals.js"></script>
+  <script src="content/lessons-b-addressing.js"></script>
+  <script src="content/lessons-c-ios.js"></script>
+  <script src="content/lessons-d-switching.js"></script>
+  <script src="content/lessons-e-routing.js"></script>
+  <script src="content/lessons-f-services.js"></script>
+  <script src="content/lessons-g-security.js"></script>
+  <script src="content/lessons-h-modern.js"></script>
+  <!-- application -->
   <script src="assets/js/core.js"></script>
-  <script src="assets/js/storage.js"></script>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/visualizations.js"></script>
-  <script src="assets/js/visualizations2.js"></script>
-  <script src="data/concepts.js"></script>
-  <script src="assets/js/quiz.js"></script>
-  <script src="assets/js/explain.js"></script>
-  <script src="assets/js/views.js"></script>
-  <script src="assets/js/mock.js"></script>
-  <!-- Study notes: generated data (tools/build_curated.py; lessons.js is optional plain text from tools/build_notes.py) and views -->
-  <script src="notes-data/notes.js"></script>
-  <script src="notes-data/lessons.js"></script>
-  <script src="assets/js/notes.js"></script>
+  <script src="assets/js/anim-engine.js"></script>
+  <script src="assets/js/scenes-core.js"></script>
+  <script src="assets/js/anim-custom.js"></script>
+  <script src="assets/js/subnet-tools.js"></script>
+  <script src="assets/js/cli-sim.js"></script>
+  <script src="assets/js/labs.js"></script>
+  <script src="assets/js/views-lesson.js"></script>
+  <script src="assets/js/views-home.js"></script>
+  <script src="assets/js/views-study.js"></script>
+  <script src="assets/js/views-tools.js"></script>
   <script src="assets/js/app.js"></script>
-  <script src="assets/js/palette.js"></script>
-  <!-- Visual effects layer: 3D background, tilt, transitions -->
-  <script src="assets/js/fx.js"></script>
 </body>
 </html>
