@@ -16,6 +16,9 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL ' + m); };
   const flush = (where) => { if (errors.length) { bad(where + ' -> ' + errors.join(' | ')); errors.length = 0; } };
   const go = async (h) => { await page.evaluate((x) => { location.hash = x; }, h); await page.waitForTimeout(250); };
   const text = () => page.evaluate(() => document.querySelector('#view').innerText);
+  /* rendered text must never contain object/undefined/NaN leftovers (the [object Object] bug) */
+  const JUNK = /\[object [A-Za-z]+\]|\bundefined\b|\bNaN\b/;
+  const junk = async (where) => { const t = await text(); const m = t.match(JUNK); if (m) { const i = t.indexOf(m[0]); bad('junk text "' + m[0] + '" on ' + where + ': ..."' + t.slice(Math.max(0, i - 40), i + 40).replace(/\n/g, ' ') + '"...'); } };
 
   await page.goto(URL); await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' }); await page.waitForTimeout(600); flush('load');
   const info = await page.evaluate(() => ({ lessons: Z2H.lessonList.length, bodies: Z2H.lessonList.filter((l) => Z2H.body(l.id)).length, q: Z2H.questions().length, cards: Z2H.cards().length, labs: Z2H.labs.length }));
@@ -24,7 +27,7 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL ' + m); };
 
   /* every route */
   const routes = ['#/', '#/learn', '#/learn?f=todo', '#/animations', '#/revision', '#/revision?t=cmd', '#/revision?t=term', '#/flashcards', '#/practice', '#/mock', '#/subnet', '#/subnet?t=vlsm', '#/subnet?t=drill', '#/subnet?t=binary', '#/subnet?t=visual', '#/cli', '#/cli?d=switch', '#/labs', '#/bookmarks', '#/progress', '#/nope'];
-  for (const r of routes) { await go(r); const t = await text(); if (t.length < 120 && r !== '#/nope') bad('thin page ' + r + ' (' + t.length + ')'); if (/Something went wrong/.test(t)) bad('error page ' + r + ': ' + t.slice(0, 200)); flush(r); }
+  for (const r of routes) { await go(r); const t = await text(); if (t.length < 120 && r !== '#/nope') bad('thin page ' + r + ' (' + t.length + ')'); if (/Something went wrong/.test(t)) bad('error page ' + r + ': ' + t.slice(0, 200)); await junk(r); flush(r); }
 
   /* every lesson: sections exist, no errors, animation mounts */
   const ids = await page.evaluate(() => Z2H.lessonList.map((l) => l.id));
@@ -34,6 +37,7 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL ' + m); };
     if (r.err || r.secs < 12) bad('lesson ' + id + ' sections=' + r.secs);
     const hasAnim = await page.evaluate(() => !!document.querySelector('.anim-slot'));
     if (hasAnim) { await page.evaluate(() => document.querySelector('.anim-slot').scrollIntoView({ behavior: 'instant' })); await page.waitForTimeout(450); const m = await page.evaluate(() => !!document.querySelector('.anim-slot .an')); if (!m) bad('animation did not mount on ' + id); }
+    await junk('lesson ' + id);
     flush('lesson ' + id);
   }
   console.log('lessons checked:', ids.length);
@@ -58,6 +62,7 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL ' + m); };
     await page.waitForTimeout(200);
     const done = await page.evaluate(() => document.querySelectorAll('.task.ok').length);
     if (done !== l.n) bad('lab ' + l.id + ' ticked ' + done + '/' + l.n);
+    await junk('lab ' + l.id);
     flush('lab ' + l.id);
   }
   console.log('labs checked:', labs.length);
@@ -70,6 +75,7 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL ' + m); };
   /* quiz interaction in a lesson, flashcard flip, mock exam start */
   await go('#/lesson/osi-model'); await page.evaluate(() => document.querySelector('#s-quiz').scrollIntoView()); await page.click('#s-quiz .opt'); await page.waitForTimeout(200);
   if (!(await page.evaluate(() => !!document.querySelector('#s-quiz .why')))) bad('quiz feedback missing');
+  await junk('lesson quiz feedback');
   await page.click('.l-meta .btn.primary'); await page.waitForTimeout(200);
   if (!(await page.evaluate(() => Z2H.isDone('osi-model')))) bad('mark complete failed');
   await go('#/flashcards'); await page.click('.fc'); await page.waitForTimeout(100); await page.click('.fc-rate .btn.primary'); await page.waitForTimeout(100);
@@ -77,8 +83,8 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL ' + m); };
   for (let i = 0; i < 20; i++) { await page.click('.qz-opts .opt >> nth=1'); const last = await page.evaluate(() => /Finish and submit/.test(document.querySelector('.mk-cols').innerText)); if (last) break; await page.click('text=Next'); }
   page.once('dialog', (d) => d.accept()); await page.click('.mk-side .btn.primary'); await page.waitForTimeout(500);
   if (!(await page.evaluate(() => /Score by domain/.test(document.body.innerText)))) bad('mock result missing');
-  flush('interactions');
-  await go('#/practice?lesson=vlans'); await page.click('text=Start practice'); await page.waitForTimeout(200); if (!(await page.evaluate(() => !!document.querySelector('.qz-opts')))) bad('practice did not start'); flush('practice');
+  await junk('mock result'); flush('interactions');
+  await go('#/practice?lesson=vlans'); await page.click('text=Start practice'); await page.waitForTimeout(200); if (!(await page.evaluate(() => !!document.querySelector('.qz-opts')))) bad('practice did not start'); await junk('practice'); flush('practice');
   await go('#/subnet?t=drill'); await page.fill('.inp.lg', '1'); await page.press('.inp.lg', 'Enter'); flush('drill');
   await go('#/subnet'); await page.fill('.inp.lg', '10.1.1.130/27'); await page.waitForTimeout(100);
   if (!(await page.evaluate(() => /10\.1\.1\.128/.test(document.querySelector('#view').innerText)))) bad('subnet calc wrong'); flush('calc');

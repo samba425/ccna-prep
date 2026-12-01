@@ -191,3 +191,5 @@ details.glass { padding: .9rem 1.2rem; } details summary { cursor: pointer; font
 [data-theme="cream"] .grad-text { background: linear-gradient(120deg, #4a3ac4, #137f9e 55%, #c73a74); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .stat .st-i, .stat .st-i svg { color: #fff; }
+
+.bul .bul-t { display: block; font-weight: 700; color: var(--text); } .bul .bul-d { margin: .2rem 0 0; color: var(--text-2); font-size: .95rem; }

@@ -82,8 +82,14 @@ targets.forEach((id) => {
   if (!l.analogy || !isStr(l.analogy.title) || words(l.analogy.text) < 30) E('analogy needs title and 30+ words text');
   cnt('steps', 4, 9).forEach((s) => { if (!isStr(s.t) || !isStr(s.d)) E('step needs t and d'); });
   if (!l.conceptual) cnt('cli', 3, 9).forEach((x) => { if (!isStr(x.cmd) || !isStr(x.explain) || !isStr(x.mode)) E(`cli entry needs cmd, mode, explain: ${x.cmd}`); });
-  cnt('useCases', 2, 5); cnt('mistakes', 3, 6); cnt('troubleshooting', 2, 5).forEach((t) => { if (!t.symptom || !t.check || !t.fix) E('troubleshooting needs symptom, check, fix'); });
-  cnt('exam', 5, 10);
+  /* shape checks: every field the lesson page renders as text must really be a string (an object would show as [object Object]) */
+  cnt('useCases', 2, 5).forEach((x) => { if (!x || !isStr(x.t) || !isStr(x.d)) E('useCases item needs string t (title) and d (description)'); });
+  cnt('mistakes', 3, 6).forEach((x) => { if (!x || !isStr(x.t) || !isStr(x.d)) E('mistakes item needs string t (title) and d (description)'); });
+  cnt('troubleshooting', 2, 5).forEach((t) => { if (!t || !isStr(t.symptom) || !isStr(t.check) || !isStr(t.fix)) E('troubleshooting needs string symptom, check, fix'); });
+  cnt('exam', 5, 10).forEach((x) => { if (!isStr(x)) E('exam item must be a string'); });
+  (l.why || []).forEach((x) => { if (!isStr(x)) E('why item must be a string'); }); (l.how || []).forEach((x) => { if (!isStr(x)) E('how item must be a string'); });
+  (l.tables || []).forEach((t) => { if (!Array.isArray(t.head) || !t.head.every((c) => typeof c === 'string') || !Array.isArray(t.rows) || !t.rows.every((r) => Array.isArray(r) && r.every((c) => typeof c === 'string'))) E(`table "${t.title}" head and cells must all be strings`); });
+  (l.quiz || []).forEach((q, i) => { if (Array.isArray(q.options) && !q.options.every(isStr)) E(`quiz ${i + 1}: every option must be a string`); });
   const quiz = cnt('quiz', 5, 6); const pos = {};
   quiz.forEach((q, i) => { if (!isStr(q.q) || !Array.isArray(q.options) || q.options.length !== 4) E(`quiz ${i + 1}: needs q and exactly 4 options`); else if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) E(`quiz ${i + 1}: answer must be 0-3`); else pos[q.answer] = (pos[q.answer] || 0) + 1; if (!isStr(q.why) || words(q.why) < 8) E(`quiz ${i + 1}: why too short`); if (new Set((q.options || []).map((o) => String(o).trim())).size !== (q.options || []).length) E(`quiz ${i + 1}: duplicate options`); });
   if (Object.keys(pos).length < 3) W('quiz answers are not varied across positions');

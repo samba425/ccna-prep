@@ -80,8 +80,10 @@
     const cliSec = (b.cli || []).length ? sec('cli', 'terminal', 'Cisco CLI commands', h('p', { class: 'muted small' }, 'Commands work in the ', h('a', { href: '#/cli' }, 'CLI simulator'), ' and in the guided labs. Output below is typical, your values will differ.'),
       (b.cli || []).map((c) => { const btn = h('button', { class: 'icon-btn sm', title: 'Copy', 'aria-label': 'Copy command', html: Z.icon('copy') }); btn.onclick = () => copy(c.cmd, btn);
         return h('div', { class: 'cli-card' }, h('div', { class: 'cli-top' }, h('span', { class: 'chip plain' }, c.mode), btn), h('code', { class: 'cli-cmd' }, c.cmd), h('p', { html: Z.inline(c.explain) }), c.output ? h('pre', { class: 'cli-out' }, c.output) : null); })) : null;
-    const use = sec('use', 'globe', 'Real-world use cases', h('ul', { class: 'bul' }, (b.useCases || []).map((t) => h('li', { html: Z.inline(t) }))));
-    const mis = sec('mistakes', 'alert', 'Common mistakes', h('ul', { class: 'bul bad' }, (b.mistakes || []).map((t) => h('li', { html: Z.inline(t) }))));
+    /* use cases and mistakes are { t: title, d: description } items; plain strings are accepted too */
+    const titled = (x) => (x && typeof x === 'object') ? h('li', null, h('b', { class: 'bul-t', html: Z.inline(x.t || '') }), x.d ? h('p', { class: 'bul-d', html: Z.inline(x.d) }) : null) : h('li', { html: Z.inline(String(x)) });
+    const use = sec('use', 'globe', 'Real-world use cases', h('ul', { class: 'bul' }, (b.useCases || []).map(titled)));
+    const mis = sec('mistakes', 'alert', 'Common mistakes', h('ul', { class: 'bul bad' }, (b.mistakes || []).map(titled)));
     const tr = sec('trouble', 'flask', 'Troubleshooting', (b.troubleshooting || []).map((t) => h('div', { class: 'tshoot' }, h('div', { class: 'ts-s' }, h('span', { html: Z.icon('alert') }), h('b', { html: Z.inline(t.symptom) })), h('div', { class: 'ts-c' }, h('span', null, 'Check'), h('p', { html: Z.inline(t.check) })), h('div', { class: 'ts-f' }, h('span', null, 'Fix'), h('p', { html: Z.inline(t.fix) })))));
     const ex = sec('exam', 'flag', 'Exam points', h('ul', { class: 'bul exam' }, (b.exam || []).map((t) => h('li', { html: Z.inline(t) }))));
 
