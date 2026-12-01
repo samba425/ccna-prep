@@ -59,10 +59,10 @@
 
   /* ---------- storage ---------- */
   const KEY = 'z2h.v1';
-  const DEF = () => ({ done: {}, read: {}, bookmarks: {}, notes: {}, qans: {}, quiz: {}, flash: {}, daily: {}, xp: 0, streak: { last: '', count: 0, best: 0 }, mocks: [], labs: {}, settings: { theme: 'cream', goal: 60 }, last: null, seenAnim: {} });
+  const DEF = () => ({ done: {}, read: {}, bookmarks: {}, notes: {}, qans: {}, quiz: {}, flash: {}, daily: {}, xp: 0, streak: { last: '', count: 0, best: 0 }, mocks: [], labs: {}, settings: { theme: 'dark', goal: 60 }, last: null, seenAnim: {} });
   let S; try { S = Object.assign(DEF(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = DEF(); }
-  S.settings = Object.assign({ theme: 'cream', goal: 60 }, S.settings);
-  if (S.settings.themeV !== 2) { S.settings.theme = 'cream'; S.settings.themeV = 2; } /* v2: cream is the new default look */
+  S.settings = Object.assign({ theme: 'dark', goal: 60 }, S.settings);
+  if (S.settings.themeV !== 3) { S.settings.theme = 'dark'; S.settings.themeV = 3; } /* v3: dark is the default theme */
   let saveT = 0;
   const store = Z.store = {
     state: S,

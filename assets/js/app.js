@@ -8,7 +8,7 @@
 
   /* ---------- theme ---------- */
   const THEMES = ['cream', 'dark', 'light'], THEME_BG = { cream: '#fbf5e6', dark: '#0b0d1a', light: '#f4f5fb' };
-  Z.setTheme = (t) => { if (!THEMES.includes(t)) t = 'cream'; document.documentElement.setAttribute('data-theme', t); Z.store.setting('theme', t); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = THEME_BG[t]; paintTheme(); };
+  Z.setTheme = (t) => { if (!THEMES.includes(t)) t = 'dark'; document.documentElement.setAttribute('data-theme', t); Z.store.setting('theme', t); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = THEME_BG[t]; paintTheme(); };
   const paintTheme = () => { const t = Z.store.setting('theme'), nx = THEMES[(THEMES.indexOf(t) + 1) % THEMES.length]; $('#theme-btn').innerHTML = Z.icon(nx === 'dark' ? 'moon' : 'sun'); $('#theme-btn').setAttribute('aria-label', 'Theme: ' + t + '. Click to switch to ' + nx); $('#theme-btn').title = 'Theme: ' + t + ' (click for ' + nx + ')'; };
 
   /* ---------- navigation ---------- */

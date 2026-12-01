@@ -84,11 +84,11 @@ let fails = 0; const bad = (m) => { fails++; console.log('FAIL ' + m); };
   if (!(await page.evaluate(() => /10\.1\.1\.128/.test(document.querySelector('#view').innerText)))) bad('subnet calc wrong'); flush('calc');
   await page.keyboard.press('Control+k'); await page.keyboard.type('ospf'); await page.waitForTimeout(150);
   if (!(await page.evaluate(() => document.querySelectorAll('.pal-i').length > 0))) bad('search gave nothing'); await page.keyboard.press('Escape');
-  const th0 = await page.evaluate(() => document.documentElement.dataset.theme); await page.click('#theme-btn'); await page.waitForTimeout(100); const th1 = await page.evaluate(() => document.documentElement.dataset.theme); if (th0 !== 'cream' || th1 !== 'dark') bad('theme cycle expected cream then dark, got ' + th0 + ' then ' + th1); flush('theme');
+  const th0 = await page.evaluate(() => document.documentElement.dataset.theme); await page.click('#theme-btn'); await page.waitForTimeout(100); const th1 = await page.evaluate(() => document.documentElement.dataset.theme); if (th0 !== 'dark' || th1 !== 'light') bad('theme cycle expected dark then light, got ' + th0 + ' then ' + th1); flush('theme');
 
   /* screenshots */
   const shot = async (name, hash, fn) => { await go(hash); if (fn) await fn(); await page.waitForTimeout(500); await page.screenshot({ path: path.join(SHOTS, name + '.png') }); };
-  await page.evaluate(() => Z2H.setTheme('cream')); // back to the default theme
+  await page.evaluate(() => Z2H.setTheme('dark')); // back to the default theme
   await shot('01-dashboard', '#/'); await shot('02-roadmap', '#/learn');
   await shot('03-lesson-top', '#/lesson/ospf-basics');
   await shot('04-lesson-anim', '#/lesson/ospf-basics', async () => { await page.evaluate(() => document.querySelector('#s-anim').scrollIntoView()); await page.waitForTimeout(500); await page.click('.an .cb.play'); await page.waitForTimeout(2500); });
