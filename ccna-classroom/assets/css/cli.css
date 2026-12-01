@@ -1,0 +1,13 @@
+/* Terminal for the educational IOS simulator. */
+.term-host { min-width: 0; }
+.term { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .12); background: #070914; color: #d7e0ff; font-family: var(--mono); font-size: .86rem; line-height: 1.5; box-shadow: 0 30px 60px -28px #000, 0 0 0 1px rgba(124, 92, 255, .18); height: min(62vh, 560px); min-height: 380px; cursor: text; }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: .55rem .9rem; background: linear-gradient(180deg, #181c36, #11142a); border-bottom: 1px solid rgba(255, 255, 255, .08); } .term-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; } .term-bar span { margin-left: .6rem; font: 600 .72rem var(--font); color: #8c95c8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.term-out { flex: 1; overflow: auto; padding: .8rem 1rem .3rem; scrollbar-width: thin; }
+.term-line { white-space: pre; min-width: max-content; color: #cdd6f5; } .term-line.cmd { color: #f2f5ff; } .t-pr { color: #6ee7b7; font-weight: 700; } .t-ok { color: #34d399; font-weight: 600; } .t-bad { color: #fb7185; }
+.term-row { display: flex; align-items: center; gap: .35rem; padding: .35rem 1rem .8rem; border-top: 1px solid rgba(255, 255, 255, .05); } .term-pr { color: #6ee7b7; font-weight: 700; white-space: nowrap; }
+.term-in { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #fff; font: inherit; caret-color: #22d3ee; }
+
+/* Cream theme: warm dark terminal so it sits well on paper-coloured pages */
+[data-theme="cream"] .term { background: #2b251e; border-color: rgba(95, 65, 25, .35); color: #f4e9d0; box-shadow: 0 24px 50px -26px rgba(70, 45, 10, .6); }
+[data-theme="cream"] .term-bar { background: linear-gradient(180deg, #3a3228, #312a21); border-bottom-color: rgba(255, 255, 255, .08); }
+[data-theme="cream"] .term-bar span { color: #cdbd9c; }
