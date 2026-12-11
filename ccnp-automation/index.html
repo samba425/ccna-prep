@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d1a">
+  <title>AUTOCOR Classroom · CCNP Automation 350-901 Interactive Study Site</title>
+  <meta name="description" content="A fully offline CCNP Automation (AUTOCOR 350-901) study course with animated diagrams, shell labs for Git, Ansible and Terraform, an API console, a troubleshooting clinic, cheat sheets, flashcards and mock exams.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='.55' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23ff5fa2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ccircle cx='9' cy='10' r='2.6' fill='white'/%3E%3Ccircle cx='23' cy='10' r='2.6' fill='white'/%3E%3Ccircle cx='16' cy='23' r='2.6' fill='white'/%3E%3Cpath d='M9 10L23 10M9 10l7 13M23 10l-7 13' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+  <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');</script>
+  <script>try{var s=JSON.parse(localStorage.getItem('auto.v1')||'{}');document.documentElement.setAttribute('data-theme',(s.settings&&s.settings.themeV===3&&s.settings.theme)||'dark');}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/base.css?v=1">
+  <link rel="stylesheet" href="assets/css/app.css?v=1">
+  <link rel="stylesheet" href="assets/css/anim.css?v=1">
+  <link rel="stylesheet" href="assets/css/cli.css?v=1">
+  <link rel="stylesheet" href="assets/css/auto.css?v=1">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><canvas id="stars"></canvas></div>
+
+  <div class="app" id="app">
+    <aside class="side" id="side" aria-label="Main navigation">
+      <a class="brand" href="#/"><span class="logo" id="logo"></span><span><b>AUTOCOR</b> Classroom<small>CCNP Automation 350-901</small></span></a>
+      <nav class="nav" id="nav"></nav>
+      <div class="side-foot"><div class="mini-note">Everything runs offline in your browser. Progress is saved on this device.</div></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="top">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu"></button>
+        <button class="search-btn" id="search-btn"><span class="si" id="search-ico"></span><span class="st">Search lessons, code, terms</span><kbd>Ctrl K</kbd></button>
+        <div class="top-spacer"></div>
+        <div class="goal" id="goal" title="Today's learning goal"></div>
+        <div class="streak" id="streak" title="Daily streak"></div>
+        <button class="icon-btn" id="theme-btn" aria-label="Switch theme"></button>
+      </header>
+      <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <div class="palette" id="palette" hidden>
+    <div class="pal-box" role="dialog" aria-label="Search">
+      <div class="pal-in"><span id="pal-ico"></span><input id="pal-input" placeholder="Search lessons, code, glossary terms..." autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+      <div class="pal-list" id="pal-list"></div>
+    </div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- content (separate from the app code) -->
+  <script src="content/curriculum.js?v=1"></script>
+  <script src="content/blueprint.js?v=1"></script>
+  <script src="content/lessons-1-tools.js?v=1"></script>
+  <script src="content/lessons-2-config.js?v=1"></script>
+  <script src="content/lessons-3-apis.js?v=1"></script>
+  <script src="content/lessons-4-iac.js?v=1"></script>
+  <script src="content/lessons-5-cicd.js?v=1"></script>
+  <script src="content/lessons-6-ops.js?v=1"></script>
+  <script src="content/lessons-6b-security.js?v=1"></script>
+  <script src="content/lessons-7-ai.js?v=1"></script>
+  <script src="content/lessons-7b-ai.js?v=1"></script>
+  <script src="content/guide-questions.js?v=1"></script>
+  <script src="content/video-questions.js?v=1"></script>
+  <script src="content/cheatsheet.js?v=1"></script>
+  <script src="content/clinic.js?v=1"></script>
+  <!-- application -->
+  <script src="assets/js/core.js?v=1"></script>
+  <script src="assets/js/anim-engine.js?v=1"></script>
+  <script src="assets/js/scenes-a.js?v=1"></script>
+  <script src="assets/js/scenes-b.js?v=1"></script>
+  <script src="assets/js/scenes-c.js?v=1"></script>
+  <script src="assets/js/widgets.js?v=1"></script>
+  <script src="assets/js/mock-device.js?v=1"></script>
+  <script src="assets/js/labs.js?v=1"></script>
+  <script src="assets/js/views-lesson.js?v=1"></script>
+  <script src="assets/js/views-home.js?v=1"></script>
+  <script src="assets/js/views-study.js?v=1"></script>
+  <script src="assets/js/views-bank.js?v=1"></script>
+  <script src="assets/js/views-tools.js?v=1"></script>
+  <script src="assets/js/app.js?v=1"></script>
+</body>
+</html>

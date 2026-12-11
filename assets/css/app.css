@@ -193,3 +193,8 @@ details.glass { padding: .9rem 1.2rem; } details summary { cursor: pointer; font
 .stat .st-i, .stat .st-i svg { color: #fff; }
 
 .bul .bul-t { display: block; font-weight: 700; color: var(--text); } .bul .bul-d { margin: .2rem 0 0; color: var(--text-2); font-size: .95rem; }
+
+/* CCNP Automation tab (embedded second course) */
+.view.ccnp-host { max-width: none; padding-bottom: 0; display: flex; flex-direction: column; gap: .6rem; height: calc(100vh - 66px); }
+.ccnp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; } .ccnp-bar .btn { margin-left: auto; }
+.ccnp-frame { flex: 1; width: 100%; min-height: 520px; border: 1px solid var(--line-2); border-radius: 16px; background: #0b0d1a; }

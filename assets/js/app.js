@@ -16,6 +16,7 @@
     ['Learn', [['home', '#/', 'Dashboard', 'home'], ['learn', '#/learn', 'Roadmap and lessons', 'map'], ['animations', '#/animations', 'Animated diagrams', 'grid'], ['revision', '#/revision', 'Revision notes', 'notes']]],
     ['Practise', [['flashcards', '#/flashcards', 'Flashcards', 'layers'], ['practice', '#/practice', 'Practice questions', 'help'], ['mock', '#/mock', 'Mock exams', 'timer']]],
     ['Tools', [['subnet', '#/subnet', 'Subnetting tools', 'hash'], ['cli', '#/cli', 'CLI simulator', 'terminal'], ['labs', '#/labs', 'Hands-on labs', 'flask']]],
+    ['More courses', [['ccnp', '#/ccnp', 'CCNP Automation', 'cloud']]],
     ['Me', [['bookmarks', '#/bookmarks', 'Bookmarks and notes', 'bookmark'], ['progress', '#/progress', 'Progress and settings', 'chart']]],
   ];
   const navEls = {};
@@ -34,8 +35,8 @@
   };
 
   /* ---------- router ---------- */
-  const routes = { '': 'home', learn: 'learn', lesson: 'lesson', animations: 'animations', subnet: 'subnet', cli: 'cli', labs: 'labs', lab: 'lab', flashcards: 'flashcards', practice: 'practice', mock: 'mock', revision: 'revision', bookmarks: 'bookmarks', progress: 'progress' };
-  const TITLES = { home: 'Dashboard', learn: 'Roadmap', animations: 'Animated diagrams', subnet: 'Subnetting tools', cli: 'CLI simulator', labs: 'Labs', lab: 'Lab', flashcards: 'Flashcards', practice: 'Practice', mock: 'Mock exams', revision: 'Revision notes', bookmarks: 'Bookmarks and notes', progress: 'Progress' };
+  const routes = { '': 'home', learn: 'learn', lesson: 'lesson', animations: 'animations', subnet: 'subnet', cli: 'cli', labs: 'labs', lab: 'lab', flashcards: 'flashcards', practice: 'practice', mock: 'mock', revision: 'revision', bookmarks: 'bookmarks', progress: 'progress', ccnp: 'ccnp' };
+  const TITLES = { home: 'Dashboard', learn: 'Roadmap', animations: 'Animated diagrams', subnet: 'Subnetting tools', cli: 'CLI simulator', labs: 'Labs', lab: 'Lab', flashcards: 'Flashcards', practice: 'Practice', mock: 'Mock exams', revision: 'Revision notes', bookmarks: 'Bookmarks and notes', progress: 'Progress', ccnp: 'CCNP Automation (350-901)' };
   function render() {
     leave.forEach((f) => { try { f(); } catch (e) { /* ignore */ } }); leave = [];
     const p = Z.parse(), key = p.parts[0] || '', view = routes[key]; const host = $('#view');
