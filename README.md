@@ -24,4 +24,4 @@ cd tools/e2e && npm install && node smoke.js
 Follow `docs/CONTENT_SPEC.md`, add the lesson to `content/curriculum.js`, put its body in a `content/lessons-*.js` file, and run the validator.
 
 ## More courses
-The sidebar has a **CCNP Automation** tab (More courses). It opens the CCNP Automation 350-901 classroom from `ccnp-automation/`: 34 lessons, labs, mock exams and a 404-question bank taken from a practice video, each answer with a one-line explanation. It keeps its own progress. You can also open `ccnp-automation/index.html` directly.
+The sidebar has a **CCNP Automation** tab (More courses). It opens the CCNP Automation 350-901 classroom from `ccnp/`: 34 lessons, labs, mock exams and a 404-question bank taken from a practice video, each answer with a one-line explanation. It keeps its own progress. You can also open `ccnp/index.html` directly.
