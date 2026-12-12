@@ -27,4 +27,4 @@ Follow `docs/CONTENT_SPEC.md`, add the lesson to `content/curriculum.js`, put it
 The sidebar has a **CCNP Automation** tab (More courses). It opens the CCNP Automation 350-901 classroom from `ccnp/`: 34 lessons, labs, mock exams and a 404-question bank taken from a practice video, each answer with a one-line explanation. It keeps its own progress. You can also open `ccnp/index.html` directly.
 
 ## CCNA Question Desk
-The sidebar also has a **CCNA Question Desk** tab. It opens `study-desk/`, a separate offline app with the full 1,985-question CCNA 200-301 bank (ExamTopics and EasyDumps sets), each with a validated answer and explanation, drag-and-drop boards, simulation labs and mock exams. It keeps its own progress. You can also open `study-desk/index.html` directly.
+The full 1,985-question CCNA bank lives at `/all/` (hidden, not linked from the sidebar). It serves the separate offline app in `study-desk/`, with validated answers, explanations, drag-and-drop boards, simulation labs and mock exams, and keeps its own progress.
