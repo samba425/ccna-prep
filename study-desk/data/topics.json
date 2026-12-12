@@ -1,0 +1,64 @@
+{
+  "domains": [
+    {"id": "fund", "num": 1, "name": "Network Fundamentals", "weight": 20, "subtopics": [
+      {"id": "components", "name": "Network components (routers, switches, firewalls, IPS, APs, WLCs)"},
+      {"id": "architecture", "name": "Topology architectures (2-tier, 3-tier, spine-leaf, WAN, SOHO, cloud)"},
+      {"id": "cabling", "name": "Interfaces, cabling, duplex and interface errors"},
+      {"id": "osi-tcpip", "name": "OSI and TCP/IP models"},
+      {"id": "tcp-udp", "name": "TCP vs UDP and port numbers"},
+      {"id": "ipv4", "name": "IPv4 addressing and subnetting"},
+      {"id": "ipv6", "name": "IPv6 addressing (types, EUI-64, SLAAC)"},
+      {"id": "host-ip", "name": "Verifying IP parameters on client OS"},
+      {"id": "wireless-rf", "name": "Wireless principles (RF, channels, SSID)"},
+      {"id": "virtualization", "name": "Virtualization (VMs, containers, VRFs)"},
+      {"id": "switching", "name": "Switching concepts (MAC learning, flooding, frames)"}
+    ]},
+    {"id": "access", "num": 2, "name": "Network Access", "weight": 20, "subtopics": [
+      {"id": "vlans", "name": "VLANs and access ports"},
+      {"id": "trunking", "name": "Trunking (802.1Q, native VLAN, DTP)"},
+      {"id": "discovery", "name": "Layer 2 discovery (CDP, LLDP)"},
+      {"id": "etherchannel", "name": "EtherChannel (LACP, PAgP, static)"},
+      {"id": "stp", "name": "Spanning Tree (Rapid PVST+, port roles, PortFast)"},
+      {"id": "wireless-arch", "name": "Wireless architectures and AP modes (WLC, CAPWAP)"},
+      {"id": "wlc", "name": "WLC ports, interfaces and WLAN configuration"},
+      {"id": "mgmt-access", "name": "Device management access (console, SSH, Telnet, HTTP/S, TACACS+/RADIUS)"}
+    ]},
+    {"id": "conn", "num": 3, "name": "IP Connectivity", "weight": 25, "subtopics": [
+      {"id": "routing-table", "name": "Routing table components"},
+      {"id": "forwarding", "name": "Forwarding decisions (longest match, AD, metric)"},
+      {"id": "static", "name": "Static routing (default, network, host, floating)"},
+      {"id": "ospf", "name": "OSPFv2 single area"},
+      {"id": "fhrp", "name": "First Hop Redundancy Protocols (HSRP, VRRP, GLBP)"}
+    ]},
+    {"id": "services", "num": 4, "name": "IP Services", "weight": 10, "subtopics": [
+      {"id": "nat", "name": "NAT and PAT"},
+      {"id": "ntp", "name": "NTP"},
+      {"id": "dhcp", "name": "DHCP (server, client, relay)"},
+      {"id": "dns", "name": "DNS"},
+      {"id": "snmp", "name": "SNMP"},
+      {"id": "syslog", "name": "Syslog"},
+      {"id": "qos", "name": "QoS (classification, marking, queuing, policing, shaping)"},
+      {"id": "ssh", "name": "Configuring SSH remote access"},
+      {"id": "ftp-tftp", "name": "TFTP and FTP"}
+    ]},
+    {"id": "security", "num": 5, "name": "Security Fundamentals", "weight": 15, "subtopics": [
+      {"id": "sec-concepts", "name": "Threats, vulnerabilities, exploits and mitigations"},
+      {"id": "sec-program", "name": "Security program elements"},
+      {"id": "device-passwords", "name": "Device access control with passwords"},
+      {"id": "auth-mfa", "name": "Password policy, MFA, certificates, biometrics"},
+      {"id": "vpn", "name": "IPsec VPNs (site-to-site, remote access)"},
+      {"id": "acl", "name": "Access control lists"},
+      {"id": "l2-security", "name": "Layer 2 security (DHCP snooping, DAI, port security)"},
+      {"id": "aaa", "name": "AAA (authentication, authorization, accounting)"},
+      {"id": "wireless-sec", "name": "Wireless security (WPA, WPA2, WPA3)"}
+    ]},
+    {"id": "auto", "num": 6, "name": "Automation and Programmability", "weight": 10, "subtopics": [
+      {"id": "automation", "name": "Impact of automation and AI on network management"},
+      {"id": "controller", "name": "Controller-based vs traditional networking"},
+      {"id": "sdn", "name": "SDN architecture (planes, overlay, underlay, fabric, APIs)"},
+      {"id": "rest", "name": "REST APIs (CRUD, HTTP verbs, encoding)"},
+      {"id": "config-mgmt", "name": "Configuration management (Ansible, Puppet, Chef, Terraform)"},
+      {"id": "json", "name": "JSON data"}
+    ]}
+  ]
+}
